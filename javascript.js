@@ -74,4 +74,4 @@ if (computerScore >humanScore){
     console.log("Final Result: it is a draw")
 }
 }
-playGame()
+playGame();
