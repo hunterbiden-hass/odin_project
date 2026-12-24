@@ -7,7 +7,7 @@
 
 
 
-"use strict"
+
 
 let btnDiv = document.querySelector("#btn-div");
 let resultDiv = document.querySelector("#result-div");
@@ -29,7 +29,7 @@ let computerScore = 0;
 
 let playGame = function(humanChoice){
     if (computerScore == 5 || humanScore == 5) return;
-    
+    roundResultPara.hidden = false
     let computerChoice = getComputerChoice().toLowerCase();
     humanChoice = humanChoice.toLowerCase()
     function getComputerChoice(){
@@ -50,7 +50,9 @@ let playRound = function(humanChoice,computerChoice){
         compCurrentScore.textContent = `Computer Score: ${computerScore}`
         humChoicePara.textContent = `You chose: ${humanChoice}`;
         compChoicePara.textContent = `Computer chose: ${computerChoice}`; 
+        
         roundResultPara.textContent = "Round Result: You lose rock beat scissors"
+        
     }
     else if (computerChoice == "paper" && humanChoice == "rock"){
          ++computerScore
@@ -59,6 +61,7 @@ let playRound = function(humanChoice,computerChoice){
          humChoicePara.textContent = `You chose: ${humanChoice}`;
         compChoicePara.textContent = `Computer chose: ${computerChoice}`; 
          roundResultPara.textContent = "Round Result: You lose Paper covers rock"
+        
     }
     else if (computerChoice == "scissors" && humanChoice == "paper"){
          ++computerScore
@@ -76,7 +79,7 @@ let playRound = function(humanChoice,computerChoice){
         compCurrentScore.textContent = `Computer Score: ${computerScore}`;
         humChoicePara.textContent = `You chose: ${humanChoice}`;
         compChoicePara.textContent = `Computer chose: ${computerChoice}`; 
-         roundResultPara.textContent = "Round Result: You won rock beat scissors"
+        roundResultPara.textContent = "Round Result: You won rock beat scissors"
     }
     else if (computerChoice == "rock" && humanChoice == "paper"){
         ++humanScore
@@ -124,7 +127,7 @@ if (humanScore == 5 || computerScore == 5){
     compCurrentScore.textContent = `Computer Score: ${computerScore}`
     humChoicePara.textContent = `You chose: ${humanChoice}`;
     compChoicePara.textContent = `Computer chose: ${computerChoice}`;
-    roundResultPara.remove()
+    roundResultPara.hidden = true
     finalResultPara.remove()
 })
 
